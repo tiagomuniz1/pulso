@@ -1,4 +1,5 @@
 import { CLINIC_SLUG, expectClinicPath, stubClinicLayout } from '../support/clinic'
+import { interceptTurnstileScript, solveTurnstile, stubTurnstileWindow } from '../support/captcha'
 
 describe('Login', () => {
   beforeEach(() => {
@@ -79,5 +80,125 @@ describe('Login', () => {
     })
     cy.visit(`/${CLINIC_SLUG}/login`)
     expectClinicPath('/dashboard')
+  })
+
+  describe('captcha (3rd failed attempt onward)', () => {
+    it('does not show the captcha widget before the 2nd failed attempt', () => {
+      cy.intercept('POST', '**/auth/login', {
+        statusCode: 401,
+        body: { status: 401, title: 'Unauthorized', detail: 'Invalid credentials' },
+      }).as('loginRequest')
+
+      cy.get('[data-testid="login-captcha"]').should('not.exist')
+      cy.get('[data-testid="login-email"]').type('wrong@example.com')
+      cy.get('[data-testid="login-password"]').type('wrongpassword')
+      cy.get('[data-testid="login-submit"]').click()
+
+      cy.wait('@loginRequest')
+      cy.get('[data-testid="login-captcha"]').should('not.exist')
+    })
+
+    it('shows the captcha widget once the 2nd failed attempt crosses the threshold', () => {
+      interceptTurnstileScript()
+      let attempt = 0
+      cy.intercept('POST', '**/auth/login', (req) => {
+        attempt++
+        req.reply({
+          statusCode: 401,
+          body: {
+            status: 401,
+            title: 'Unauthorized',
+            detail: 'Invalid credentials',
+            ...(attempt >= 2 ? { requiresCaptcha: true } : {}),
+          },
+        })
+      }).as('loginRequest')
+
+      cy.visit(`/${CLINIC_SLUG}/login`, { onBeforeLoad: stubTurnstileWindow })
+      cy.get('[data-testid="login-email"]').type('wrong@example.com')
+      cy.get('[data-testid="login-password"]').type('wrongpassword')
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+      cy.get('[data-testid="login-captcha"]').should('exist')
+    })
+
+    it('keeps submit disabled until the captcha is solved', () => {
+      interceptTurnstileScript()
+      let attempt = 0
+      cy.intercept('POST', '**/auth/login', (req) => {
+        attempt++
+        req.reply({
+          statusCode: 401,
+          body: {
+            status: 401,
+            detail: 'Invalid credentials',
+            ...(attempt >= 2 ? { requiresCaptcha: true } : {}),
+          },
+        })
+      }).as('loginRequest')
+
+      cy.visit(`/${CLINIC_SLUG}/login`, { onBeforeLoad: stubTurnstileWindow })
+      cy.get('[data-testid="login-email"]').type('wrong@example.com')
+      cy.get('[data-testid="login-password"]').type('wrongpassword')
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+
+      cy.get('[data-testid="login-captcha"]').should('exist')
+      cy.get('[data-testid="login-submit"]').should('be.disabled')
+
+      solveTurnstile()
+      cy.get('[data-testid="login-submit"]').should('not.be.disabled')
+    })
+
+    it('succeeds on the 3rd attempt once the captcha is solved and credentials are correct', () => {
+      interceptTurnstileScript()
+      let attempt = 0
+      cy.intercept('POST', '**/auth/login', (req) => {
+        attempt++
+        if (attempt <= 2) {
+          req.reply({
+            statusCode: 401,
+            body: { status: 401, detail: 'Invalid credentials', ...(attempt === 2 ? { requiresCaptcha: true } : {}) },
+          })
+        } else {
+          req.reply({
+            statusCode: 200,
+            body: {
+              id: 'uuid-1',
+              fullName: 'Alice Costa',
+              email: 'alice@example.com',
+              role: 'admin',
+              clinicId: 'clinic-1',
+            },
+            headers: {
+              'set-cookie': `access_token_${CLINIC_SLUG}=mock-token; Path=/; HttpOnly; SameSite=Strict`,
+            },
+          })
+        }
+      }).as('loginRequest')
+      stubClinicLayout({ fullName: 'Alice Costa', email: 'alice@example.com' } as never)
+
+      cy.visit(`/${CLINIC_SLUG}/login`, { onBeforeLoad: stubTurnstileWindow })
+      cy.get('[data-testid="login-email"]').type('alice@example.com')
+      cy.get('[data-testid="login-password"]').type('wrongpassword')
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+
+      cy.get('[data-testid="login-captcha"]').should('exist')
+      solveTurnstile()
+      cy.get('[data-testid="login-password"]').clear()
+      cy.get('[data-testid="login-password"]').type('password123')
+      cy.get('[data-testid="login-submit"]').click()
+      cy.wait('@loginRequest')
+
+      expectClinicPath('/dashboard')
+    })
   })
 })
