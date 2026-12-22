@@ -38,7 +38,7 @@ export function mapGender(raw: string): PatientGender {
   return PatientGender.OTHER
 }
 
-/** `(83) 90000-0001` e `(11) 3000-0003` já casam com o contrato; o resto é
+/** `(11) 90000-0001` e `(11) 3000-0003` já casam com o contrato; o resto é
  *  normalizado a partir dos dígitos. */
 export function mapPhoneNumber(raw: string): string {
   const digits = (raw ?? '').replace(/\D/g, '')
@@ -57,8 +57,8 @@ export function placeholderEmail(externalId: string): string {
 }
 
 /**
- * Limpa o prefixo que o IClinic deixou em 37 logradouros — `Rua: Pedro
- * Melquiades`, `Rua:dos Testes`.
+ * Limpa o prefixo que o IClinic deixou em 37 logradouros — `Rua: das
+ * Flores`, `Rua:dos Testes`.
  */
 export function normalizeStreet(raw: string): string {
   return (raw ?? '')

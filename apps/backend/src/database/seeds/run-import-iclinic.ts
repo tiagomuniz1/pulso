@@ -16,8 +16,8 @@ import { importIClinic } from './iclinic/import-iclinic'
  *
  *   yarn workspace @app/backend import:iclinic \
  *     --dir=/caminho/do/export \
- *     --clinic-slug=brenna --professional-email=... \
- *     --orthopedics-clinic-slug=yago --orthopedics-professional-email=... \
+ *     --clinic-slug=clinica-principal --professional-email=... \
+ *     --orthopedics-clinic-slug=clinica-ortopedia --orthopedics-professional-email=... \
  *     [--dry-run]
  */
 

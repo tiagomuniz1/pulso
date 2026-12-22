@@ -556,7 +556,7 @@ describe('PatientsRepository', () => {
       repo.findOneOrFail.mockResolvedValue(patient)
       repo.save.mockResolvedValue(patient)
 
-      await repository.update('uuid-1', { phoneNumber: '(83) 90000-0001' })
+      await repository.update('uuid-1', { phoneNumber: '(11) 90000-0001' })
 
       expect(patient.addressStreet).toBe('Rua São José')
     })

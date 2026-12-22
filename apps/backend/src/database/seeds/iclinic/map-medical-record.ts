@@ -43,7 +43,7 @@ export function toIsoDate(value: string): string | null {
   return `${year}-${month}-${day}`
 }
 
-/** Uma medição de IMC por linha: `Peso 85,2 kg · Altura 164 cm · IMC 31,68`. */
+/** Uma medição de IMC por linha: `Peso 80 kg · Altura 160 cm · IMC 31,25`. */
 export function formatBodyMass(entries: unknown): string {
   if (!Array.isArray(entries)) return ''
 

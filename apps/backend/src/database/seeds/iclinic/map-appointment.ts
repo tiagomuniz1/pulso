@@ -10,7 +10,7 @@ import { IClinicSchedulingRow } from './iclinic-csv.parser'
  * aconteceu. O código só decide o que o prontuário não resolve.
  */
 
-/** Ortopedia é do Dr. Yago — o IClinic registrava tudo sob a conta da Dra. */
+/** Ortopedia é de outra clínica — o IClinic registrava tudo sob a conta da Dra. */
 const ORTHOPEDICS_MARKER = 'rtopedia'
 
 export type AppointmentOwner = 'main' | 'orthopedics'

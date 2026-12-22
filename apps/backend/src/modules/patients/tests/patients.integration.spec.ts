@@ -417,7 +417,7 @@ describe('PatientsController (integration)', () => {
       const { body } = await request(app.getHttpServer())
         .patch(`/patients/${created.id}`)
         .set('Authorization', `Bearer ${accessToken}`)
-        .send({ phoneNumber: '(83) 90000-0001' })
+        .send({ phoneNumber: '(11) 90000-0001' })
         .expect(200)
 
       expect(body.address).toEqual(validAddress())

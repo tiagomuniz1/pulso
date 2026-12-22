@@ -152,7 +152,7 @@ describe('Prescription templates — widget states (mocked)', () => {
   it('lets an ADMIN who also practises create a template, and hides it from an ADMIN who does not', () => {
     const adminDoctorUser = {
       id: 'professional-user-uuid',
-      fullName: 'Dra. Brenna',
+      fullName: 'Dra. Exemplo',
       email: 'admindoctor@pulso.center',
       role: 'admin',
       clinicId: '10000000-0000-4000-8000-000000000000',

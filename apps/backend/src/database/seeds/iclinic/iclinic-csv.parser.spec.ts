@@ -28,7 +28,7 @@ describe('leitura dos CSVs', () => {
     fs.writeFileSync(
       path.join(dir, '23-09-2026-patient.csv'),
       'patient_id,name,birthdate,gender,cpf,mobile_phone,email,date_added\n' +
-        '900001,Paciente Exemplo Silva,2000-01-15,f,52998224725,(83) 90000-0001,m@example.com,2025-06-10T23:09:35+00:00\n',
+        '900001,Paciente Exemplo Silva,2000-01-15,f,52998224725,(11) 90000-0001,m@example.com,2025-06-10T23:09:35+00:00\n',
     )
 
     fs.writeFileSync(

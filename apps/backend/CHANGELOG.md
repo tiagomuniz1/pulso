@@ -3,7 +3,7 @@
 ## [1.20.0] - 2026-09-28
 
 ### Added
-- **`includeExpired` em `GET /schedules`**, default `false`: agenda cuja validade já terminou some da listagem. A importação do IClinic criou sete agendas legado por profissional — uma por dia da semana, slots de cinco minutos — só para ancorar as consultas históricas, já que `appointments.schedule_id` é obrigatório. Na clínica do Dr. Yago, que ainda não tem agenda configurada, eram as **únicas** linhas visíveis, passando a impressão de que a agenda dele fora montada em blocos de cinco minutos
+- **`includeExpired` em `GET /schedules`**, default `false`: agenda cuja validade já terminou some da listagem. A importação do IClinic criou sete agendas legado por profissional — uma por dia da semana, slots de cinco minutos — só para ancorar as consultas históricas, já que `appointments.schedule_id` é obrigatório. Na clínica, que ainda não tem agenda configurada, eram as **únicas** linhas visíveis, passando a impressão de que a agenda dele fora montada em blocos de cinco minutos
 
 ### Fixed
 - **O importador do IClinic cancelava consultas marcadas para hoje**, à noite. `today` era calculado com `toISOString()`, que é UTC: entre 21h e a meia-noite de Brasília — e o tempo todo na instância de produção, que roda em UTC — "hoje" já era amanhã. A consulta de hoje caía em `row.date >= today` como falsa, era lida como passada e, sem prontuário casado (que consulta de hoje às 17h ainda não tem), virava `cancelled`. É o mesmo defeito que o `>=` veio corrigir na 1.18.0: o operador estava certo, a data é que não estava. Agora ancorado em UTC-3, como `send-appointment-reminders.use-case.ts` já fazia

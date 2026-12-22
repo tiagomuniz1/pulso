@@ -15,7 +15,7 @@ function buildPatient(overrides: Partial<Patient> = {}): Patient {
       isActive: true,
     },
     documentNumber: '12345678901',
-    phoneNumber: '(83) 90000-0001',
+    phoneNumber: '(11) 90000-0001',
     birthDate: '1991-06-05',
     gender: PatientGender.FEMALE,
     responsiblePatientId: null,

@@ -12,7 +12,7 @@ const TABLES = ['patients', 'appointments', 'medical_records'] as const
  *
  * `clinic_id` entra na chave porque o mesmo paciente do sistema de origem pode
  * legitimamente existir em duas clínicas do Pulso (foi o caso das pacientes que
- * a Dra. Brenna e o Dr. Yago atendiam em comum).
+ * as duas clínicas atendiam em comum).
  */
 export class AddExternalOriginToImportedEntities1756700000001 implements MigrationInterface {
   async up(queryRunner: QueryRunner): Promise<void> {

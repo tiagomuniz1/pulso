@@ -43,11 +43,11 @@ describe('toIsoDate', () => {
 describe('formatBodyMass', () => {
   it('renders one measurement per line', () => {
     const value = [
-      { bmi_value: '31.6776', height: 164.0, weight: 85.2 },
-      { bmi_value: '27.8921', height: 164.0, weight: 75.0 },
+      { bmi_value: '31.2500', height: 160.0, weight: 80.0 },
+      { bmi_value: '27.3438', height: 160.0, weight: 70.0 },
     ]
     expect(formatBodyMass(value)).toBe(
-      'Peso 85,2 kg · Altura 164 cm · IMC 31,68\nPeso 75 kg · Altura 164 cm · IMC 27,89',
+      'Peso 80 kg · Altura 160 cm · IMC 31,25\nPeso 70 kg · Altura 160 cm · IMC 27,34',
     )
   })
 
@@ -91,8 +91,8 @@ describe('blockToValue', () => {
 
   it('renders the BMI block as text', () => {
     expect(
-      blockToValue(block({ kind: 'bm', value: [{ weight: 85.2, height: 164, bmi_value: '31.6776' }] }), MedicalRecordFieldType.TEXTAREA),
-    ).toBe('Peso 85,2 kg · Altura 164 cm · IMC 31,68')
+      blockToValue(block({ kind: 'bm', value: [{ weight: 80.0, height: 160, bmi_value: '31.2500' }] }), MedicalRecordFieldType.TEXTAREA),
+    ).toBe('Peso 80 kg · Altura 160 cm · IMC 31,25')
   })
 
   it('turns a null value into an empty string', () => {

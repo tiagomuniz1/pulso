@@ -22,10 +22,10 @@ process.env.JWT_EXPIRATION = '900s'
 process.env.JWT_REFRESH_EXPIRATION = '7d'
 process.env.FRONTEND_URL = process.env.FRONTEND_URL ?? 'http://localhost:3000'
 
-const MAIN_SLUG = `brenna-${Date.now()}`
-const ORTHO_SLUG = `yago-${Date.now()}`
-const MAIN_EMAIL = `brenna.${Date.now()}@e2e.test`
-const ORTHO_EMAIL = `yago.${Date.now()}@e2e.test`
+const MAIN_SLUG = `clinica-principal-${Date.now()}`
+const ORTHO_SLUG = `clinica-ortopedia-${Date.now()}`
+const MAIN_EMAIL = `principal.${Date.now()}@e2e.test`
+const ORTHO_EMAIL = `ortopedia.${Date.now()}@e2e.test`
 
 /** Data futura estável: sempre a próxima terça, para casar com a agenda criada. */
 /**
@@ -153,7 +153,7 @@ describe('importIClinic (integration)', () => {
     expect(await count('patients', MAIN_SLUG)).toBe(3)
     expect(await count('patients', ORTHO_SLUG)).toBe(1)
 
-    // A consulta de ortopedia foi para a clínica do Yago.
+    // A consulta de ortopedia foi para a clínica de ortopedia.
     expect(await count('appointments', ORTHO_SLUG)).toBe(1)
     expect(await count('medical_records', ORTHO_SLUG)).toBe(1)
   })
@@ -329,7 +329,7 @@ async function createClinicWithProfessional(
     )
     await dataSource.query(
       `INSERT INTO test.patients (id, user_id, clinic_id, document_number, phone_number, birth_date, gender)
-       VALUES ($1, $2, $3, '11144477735', '(83) 90000-0002', '1980-02-20', $4)`,
+       VALUES ($1, $2, $3, '11144477735', '(11) 90000-0002', '1980-02-20', $4)`,
       [randomUUID(), existingUserId, clinicId, PatientGender.FEMALE],
     )
   }
@@ -342,10 +342,10 @@ function writeFixtures(): string {
     path.join(dir, 'x-patient.csv'),
     [
       'patient_id,name,birthdate,gender,cpf,mobile_phone,home_phone,email,zip_code,address,number,complement,neighborhood,city,state,country,date_added',
-      '9001,Paciente Exemplo Silva,2000-01-15,f,52998224725,(83) 90000-0001,,paciente@example.com,01000-000,Rua: das Flores,05,,Centro,Cidade Exemplo,PB,BR,2025-06-10T23:09:35+00:00',
-      '9002,Joaquim Ortopedia,1996-10-20,m,,(83) 99999-0000,,,58700-000,Rua São José,340,,Centro,Patos,PB,BR,2025-06-11T10:00:00+00:00',
+      '9001,Paciente Exemplo Silva,2000-01-15,f,52998224725,(11) 90000-0001,,paciente@example.com,01000-000,Rua: das Flores,05,,Centro,Cidade Exemplo,PB,BR,2025-06-10T23:09:35+00:00',
+      '9002,Joaquim Ortopedia,1990-03-10,m,,(83) 99999-0000,,,58700-000,Rua São José,340,,Centro,Patos,PB,BR,2025-06-11T10:00:00+00:00',
       '9003,Beatriz Sem Email,1990-01-01,f,12345678909,(83) 98888-0000,,,,,,,,,,BR,2025-06-12T10:00:00+00:00',
-      '9004,Ana Exemplo da Silva Souza,1980-02-20,f,11144477735,(83) 90000-0002,,ana@example.com,,,,,,,,BR,2025-06-13T10:00:00+00:00',
+      '9004,Ana Exemplo da Silva Souza,1980-02-20,f,11144477735,(11) 90000-0002,,ana@example.com,,,,,,,,BR,2025-06-13T10:00:00+00:00',
     ].join('\n') + '\n',
   )
 

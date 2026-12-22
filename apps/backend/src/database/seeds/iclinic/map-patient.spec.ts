@@ -19,7 +19,7 @@ function row(overrides: Partial<IClinicPatientRow> = {}): IClinicPatientRow {
     birthdate: '2000-01-15',
     gender: 'f',
     cpf: '52998224725',
-    mobile_phone: '(83) 90000-0001',
+    mobile_phone: '(11) 90000-0001',
     home_phone: '',
     email: 'paciente@example.com',
     zip_code: '01000-000',
@@ -49,7 +49,7 @@ describe('mapGender', () => {
 
 describe('mapPhoneNumber', () => {
   it('keeps an 11-digit mobile masked', () => {
-    expect(mapPhoneNumber('(83) 90000-0001')).toBe('(83) 90000-0001')
+    expect(mapPhoneNumber('(11) 90000-0001')).toBe('(11) 90000-0001')
   })
 
   it('keeps a 10-digit landline masked — the DTO accepts 4 or 5 digits', () => {
@@ -57,7 +57,7 @@ describe('mapPhoneNumber', () => {
   })
 
   it('applies the mask to bare digits', () => {
-    expect(mapPhoneNumber('11900000001')).toBe('(83) 90000-0001')
+    expect(mapPhoneNumber('11900000001')).toBe('(11) 90000-0001')
   })
 
   it('passes anything unexpected through untouched', () => {
@@ -145,8 +145,8 @@ describe('mapPatient', () => {
   })
 
   it('falls back to the landline when there is no mobile', () => {
-    expect(mapPatient(row({ mobile_phone: '', home_phone: '(83) 90000-0004' })).phoneNumber).toBe(
-      '(83) 90000-0004',
+    expect(mapPatient(row({ mobile_phone: '', home_phone: '(11) 90000-0004' })).phoneNumber).toBe(
+      '(11) 90000-0004',
     )
   })
 })
