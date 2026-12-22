@@ -14,6 +14,14 @@ async function loadEnv() {
   const AWS_REGION = process.env.AWS_REGION ?? 'us-east-1'
   const PARAM_PATH = `/pulso/${PARAMETER_STORE_ENV}/backend/`
 
+  // Local development never touches AWS (same rule as the frontend's load-env.js):
+  // there is no `development` environment in Parameter Store, and local runs must
+  // not depend on — or reach — the production account. Uses `.env.local` as-is.
+  if (PARAMETER_STORE_ENV === 'development') {
+    console.log('↳ Local development — skipping Parameter Store; using .env.local as-is.')
+    return
+  }
+
   try {
     const { SSMClient, GetParametersByPathCommand } = require('@aws-sdk/client-ssm')
     const client = new SSMClient({ region: AWS_REGION })
